@@ -1,0 +1,18 @@
+test_case:
+  id: TC-001
+  title: SauceDemo rejects a locked-out user
+  persona: locked_out_user
+  steps:
+    - Login as User
+  expected:
+    - The login page shows "Sorry, this user has been locked out."
+  feature: Authentication
+  priority: high
+  tags:
+    - smoke
+  test_data:
+    user: users.locked_out_user
+  step_params:
+    Login as User:
+      username: ${testdata.users.locked_out_user.username}
+      password: ${testdata.users.locked_out_user.password}
