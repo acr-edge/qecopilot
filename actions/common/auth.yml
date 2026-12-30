@@ -1,108 +1,48 @@
-# Authentication Actions
-# Handles login and logout for all user personas.
-# Replace field labels and button text with your application's actual values.
-
+# Use accessible names. Playwright resolves each control on the current page.
 actions:
-
-  - action_id: login_as_admin
-    name: "Login as Admin"
-    description: "Authenticates an admin user and lands on the home page or dashboard"
-    pre_check: >
-      Take a snapshot first. If the application is already showing an authenticated state
-      AS AN ADMIN USER (admin navigation, admin menu items visible), skip ALL steps below
-      and mark PASS. If authenticated as a different persona, proceed with login steps to
-      establish the correct admin session. Do NOT skip if the wrong user is logged in.
-    parameters:
-      - name: username
-        required: true
-      - name: password
-        required: true
-    steps:
-      - description: "Snapshot current page — skip all if already authenticated"
-        tool: browser_snapshot
-      - description: "Navigate to the application login page"
-        tool: browser_navigate
-        params:
-          url: "${env.BASE_URL}"
-      - description: "Snapshot login page to confirm it loaded"
-        tool: browser_snapshot
-      - description: "Enter email or username"
-        tool: browser_type
-        params:
-          element: "Email input or Username input"
-          text: "${params.username}"
-      - description: "Enter password"
-        tool: browser_type
-        params:
-          element: "Password input"
-          text: "${params.password}"
-      - description: "Click the Sign In or Login button"
-        tool: browser_click
-        params:
-          element: "Sign In button or Login button"
-      - description: "Screenshot after login"
-        tool: browser_take_screenshot
-    assertions:
-      - description: "Home page or dashboard is visible after login"
-        tool: browser_snapshot
-        check: "Home page, dashboard, or main navigation is visible. No login form."
-
   - action_id: login_as_user
-    name: "Login as User"
-    description: "Authenticates a standard user and lands on the home page"
-    pre_check: >
-      Take a snapshot first. If the application is already showing an authenticated state
-      AS A STANDARD USER (standard user navigation visible, no admin-only options), skip
-      ALL steps below and mark PASS. If authenticated as a different persona, proceed with
-      login steps to establish the correct standard user session.
+    name: Login as User
+    description: Submit the supplied SauceDemo credentials and inspect the result.
     parameters:
       - name: username
         required: true
       - name: password
         required: true
     steps:
-      - description: "Snapshot current page — skip all if already authenticated"
-        tool: browser_snapshot
-      - description: "Navigate to the application login page"
+      - description: Open the SauceDemo login page
         tool: browser_navigate
         params:
           url: "${env.BASE_URL}"
-      - description: "Snapshot login page"
-        tool: browser_snapshot
-      - description: "Enter email or username"
+      - description: Enter the username
         tool: browser_type
         params:
-          element: "Email input or Username input"
+          element: Username
           text: "${params.username}"
-      - description: "Enter password"
+      - description: Enter the password
         tool: browser_type
         params:
-          element: "Password input"
+          element: Password
           text: "${params.password}"
-      - description: "Click the Sign In or Login button"
+      - description: Submit the login form
         tool: browser_click
         params:
-          element: "Sign In button or Login button"
-      - description: "Screenshot after login"
-        tool: browser_take_screenshot
-    assertions:
-      - description: "Home page or dashboard is visible"
+          element: Login
+      - description: Capture Products or the login error
         tool: browser_snapshot
-        check: "Home page, dashboard, or main navigation is visible. No login form."
 
   - action_id: logout
-    name: "Logout"
-    description: "Logs out the current user and returns to the login page"
+    name: Logout
+    description: Sign out of SauceDemo using the navigation menu.
     steps:
-      - description: "Snapshot to locate the logout control"
-        tool: browser_snapshot
-      - description: "Click the user avatar, profile menu, or logout button"
+      - description: Open the hamburger menu on the Products page
         tool: browser_click
         params:
-          element: "Logout button or user avatar menu"
-      - description: "Screenshot after logout"
-        tool: browser_take_screenshot
+          element: Open Menu
+      - description: Click Logout
+        tool: browser_click
+        params:
+          element: Logout
     assertions:
-      - description: "Login page is visible"
+      - description: Confirm the login form after logout
         tool: browser_snapshot
-        check: "Login form or sign-in page is visible. No authenticated navigation."
+        check: The Username and Password fields and Login button are visible.

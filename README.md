@@ -1,4 +1,4 @@
-﻿> 🤖 **If you are an AI agent:** Read **`AGENT.md`** first — that is your operating manual.
+> 🤖 **If you are an AI agent:** Read **`AGENT.md`** first — that is your operating manual.
 
 ---
 
@@ -199,28 +199,40 @@ Configure per your Codex deployment environment.
 
 ## Quick Start
 
+Install Node.js 22 or later and a supported browser. The example uses Microsoft Edge. Change `execution.browser` in `configs/ai-test-config.yml` if needed.
+
 ```bash
-# 1. Scaffold a new project from the qecopilot template
-qecopilot init my-app-tests
-cd my-app-tests
-
-# 2. Set up your environment
-cp .env.example .env
-# Edit .env: set BASE_URL and credentials for your app
-
-# 3. Fill in application knowledge (optional but recommended)
-# Edit knowledge/modules.json   — UI elements, button labels, field types
-# Edit knowledge/entities.json  — data models, ID formats
-# Edit knowledge/workflows.json — business workflows
-
-# 4. Write your first test case
-# Copy templates/testcase.yml → testcases/<feature>/TC-001.yml
-
-# 5. Run it
-qecopilot run suite smoke
-# or launch TUI:
-qecopilot
+npm install -g @acr-edge/qecopilot
+qecopilot init my-tests
+cd my-tests
+qecopilot validate
 ```
+
+If you already have a working model profile, run the tests below. For a local model, start Ollama and run `qe ollama pull gemma4:e2b` followed by `qe ollama use gemma4:e2b`.
+
+```bash
+qecopilot run suite smoke
+qecopilot run test TC-002
+```
+
+The [project template](https://github.com/acr-edge/qecopilot) includes two [SauceDemo](https://www.saucedemo.com/) smoke tests. TC-001 checks the locked account error. TC-002 signs in, verifies Products, opens the hamburger menu, signs out and verifies the login form. Repeat TC-002 to try the cached plan.
+
+On a fresh install, `init` creates a local `.env` from the repository's `.env.example` with public demo accounts. For a direct clone, copy `.env.example` to `.env` yourself. Keep real credentials out of Git. To adapt this template, change `BASE_URL`, your test data and the corresponding actions and expectations. Use `qecopilot init my-project --empty` to start without sample cases or suites.
+
+### Try the complete SauceDemo example
+
+From a parent folder, create a separate project with [the SauceDemo starter](https://github.com/acr-edge/qecopilot-saucedemo).
+
+```bash
+qecopilot init my-saucedemo-tests --starter saucedemo
+cd my-saucedemo-tests
+qecopilot validate
+qecopilot run suite smoke
+qecopilot run test TC-004
+qecopilot run suite login-negative
+```
+
+This starter includes 33 tests and nine suites for authentication, inventory, cart and checkout. Here TC-003 covers logout, TC-004 buys a backpack and TC-005 checks cart persistence. Test IDs are specific to each project.
 
 ---
 
@@ -331,8 +343,7 @@ qecopilot/
 │
 ├── testdata/
 │   ├── users.yml              ← User personas and credentials
-│   ├── entities.yml           ← Domain entities
-│   └── environments.yml       ← Environment URLs and flags
+│   └── entities.yml           ← Domain entities
 │
 ├── knowledge/                 ← Application knowledge graph (auto-updated each run)
 │   ├── modules.json           ← UI elements, button labels, field types per module
@@ -346,8 +357,10 @@ qecopilot/
 │
 ├── templates/                 ← Blank templates for creating new assets
 │   ├── testcase.yml
-│   ├── action.yml
-│   └── defect.md
+│   ├── actions.yml
+│   ├── suite.yml
+│   ├── schemas/
+│   └── specs/defect.md
 │
 ├── pipelines/
 │   └── execution-pipeline.yml
@@ -413,8 +426,8 @@ reporting:
 ```yaml
 environment:
   name: qa
-  base_url: "${env.QA_BASE_URL}"
-  api_url: "${env.QA_API_URL}"
+  base_url: "${env.BASE_URL}"
+  api_url: "${env.API_URL}"
 ```
 
 > **Single-environment project model:** one qecopilot project maps to one target environment. If you need to run the same automation against UAT, staging, or another environment, scaffold a **separate project folder** for that environment instead of switching envs at runtime. This keeps compiled plans, healing history, reports, and knowledge clean and easy to maintain.
@@ -427,35 +440,34 @@ Copy `templates/testcase.yml` to `testcases/<feature>/TC-NNN.yml`:
 
 ```yaml
 test_case:
-  id: TC-001
-  title: "Create a new record"
-  feature: "Records"
-  priority: high
-  persona: admin
-
-  test_data:
-    user: users.admin1
-
+  id: TC-002
+  title: Standard user can view Products and sign out through the menu
+  persona: standard_user
   steps:
-    - Login as Admin
-    - Navigate to Records
-    - Create Record
-    - Save
-
-  step_params:
-    Create Record:
-      name: "${testdata.entities.record1.name}"
-
+    - Login as User
+    - Logout
   expected:
-    - "Record is created successfully"
-    - "Record appears in the list"
+    - The Products page is visible after login.
+    - >-
+      After logout the Username and Password fields and Login button are
+      visible.
+  feature: Authentication
+  priority: high
+  tags:
+    - smoke
+  test_data:
+    user: users.standard_user
+  step_params:
+    Login as User:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
 ```
 
 ---
 
 ## Writing Actions
 
-Copy `templates/action.yml` to `actions/<category>/<name>.yml`:
+Copy `templates/actions.yml` to `actions/<category>/<name>.yml`:
 
 ```yaml
 actions:

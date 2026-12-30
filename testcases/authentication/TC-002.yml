@@ -1,0 +1,22 @@
+test_case:
+  id: TC-002
+  title: Standard user can view Products and sign out through the menu
+  persona: standard_user
+  steps:
+    - Login as User
+    - Logout
+  expected:
+    - The Products page is visible after login.
+    - >-
+      After logout the Username and Password fields and Login button are
+      visible.
+  feature: Authentication
+  priority: high
+  tags:
+    - smoke
+  test_data:
+    user: users.standard_user
+  step_params:
+    Login as User:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}

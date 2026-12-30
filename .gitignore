@@ -7,3 +7,8 @@ reports/history/*/
 !reports/latest/.gitkeep
 !reports/history/.gitkeep
 .compiled/
+
+.playwright-mcp/
+.env.*
+!.env.example
+*.log

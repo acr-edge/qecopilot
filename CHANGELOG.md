@@ -9,6 +9,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+- Included locked-account and menu logout smoke tests with public SauceDemo data in the template.
+
 ### Added
 - Apache License 2.0
 - `AGENT.md` as the AI agent operating manual (replaces `spec.md`)
