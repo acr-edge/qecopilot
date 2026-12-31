@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+- Reworked the README around the two-test quick start, model setup and the separate SauceDemo starter.
 - Included locked-account and menu logout smoke tests with public SauceDemo data in the template.
 
 ### Added
