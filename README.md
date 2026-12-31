@@ -1,4 +1,4 @@
-[![QECopilot — Write tests in YAML. Run them in a browser. The SauceDemo starter includes 33 tests across 9 suites.](https://repository-images.githubusercontent.com/1270483755/2f9abc4f-2858-4a20-a880-ffa79ae25957)](https://qecopilot.com/)
+[![Watch the 90-second QECopilot demo — Write tests in YAML. Run them in a browser. The SauceDemo starter includes 33 tests across 9 suites.](https://repository-images.githubusercontent.com/1270483755/2f9abc4f-2858-4a20-a880-ffa79ae25957)](https://www.youtube.com/watch?v=Fylgad4mJSI)
 
 # QECopilot · Browser testing with YAML
 
@@ -8,7 +8,9 @@
 
 Describe a test in YAML, run it in a browser through [Playwright MCP](https://github.com/microsoft/playwright-mcp), and review the result in an HTML report with screenshots. You can run the model locally with Ollama.
 
-[Website](https://qecopilot.com/) · [Quick start](#quick-start) · [SauceDemo starter](https://github.com/acr-edge/qecopilot-saucedemo) · [CLI reference](#cli-reference) · [Discussions](https://github.com/acr-edge/qecopilot/discussions)
+[**▶ Watch the 90-second demo**](https://www.youtube.com/watch?v=Fylgad4mJSI) · [Website](https://qecopilot.com/) · [Quick start](#quick-start) · [SauceDemo starter](https://github.com/acr-edge/qecopilot-saucedemo) · [CLI reference](#cli-reference) · [Discussions](https://github.com/acr-edge/qecopilot/discussions)
+
+[Watch checkout and sign-out](https://youtu.be/Fylgad4mJSI?t=45), [compare two runs of the template logout test](https://youtu.be/Fylgad4mJSI?t=62), or [inspect the HTML report](https://youtu.be/Fylgad4mJSI?t=72).
 
 **Choose a starting point.** This repository is the public project template. The CLI runtime is distributed separately on [npm](https://www.npmjs.com/package/@acr-edge/qecopilot). Its source repository is private.
 
